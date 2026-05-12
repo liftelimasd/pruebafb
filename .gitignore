@@ -1,0 +1,20 @@
+# Binarios
+pruebafb
+/bin/
+
+# Variables de entorno reales (nunca al repo)
+.env
+
+# Credenciales Firebase (nunca al repo)
+credentials/
+
+# Claude / AI tools
+.claude/
+.agents/
+skills-lock.json
+
+# Go
+vendor/
+*.test
+*.out
+*.exe

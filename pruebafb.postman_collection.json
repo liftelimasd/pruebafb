@@ -1,0 +1,117 @@
+{
+	"info": {
+		"_postman_id": "b7827595-9724-4f5a-bedc-af2def155894",
+		"name": "PruebaFB API",
+		"description": "Colección de endpoints para el servicio de notificaciones Firebase (pruebafb).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Verifica el estado del servicio."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "Send Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"YOUR_DEVICE_TOKEN\",\n    \"title\": \"Hola desde Postman\",\n    \"body\": \"Cuerpo de la notificación de prueba\",\n    \"data\": {\n        \"key\": \"value\"\n    }\n}",
+							"options": {
+								" obscurity": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications/send",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"notifications",
+								"send"
+							]
+						},
+						"description": "Envía una notificación push a un token específico."
+					},
+					"response": []
+				},
+				{
+					"name": "Send Bulk Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"tokens\": [\"TOKEN_1\", \"TOKEN_2\"],\n    \"title\": \"Notificación Masiva\",\n    \"body\": \"Este mensaje llega a varios dispositivos\",\n    \"data\": {\n        \"type\": \"bulk\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications/send-bulk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"notifications",
+								"send-bulk"
+							]
+						},
+						"description": "Envía una notificación push a múltiples tokens."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
